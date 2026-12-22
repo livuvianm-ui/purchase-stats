@@ -8,7 +8,7 @@
 <section><button class="primary" id="access">設定三組部門密碼</button> <span id="accessNote"></span></section><p id="msg"></p><small>標單數量依原合約列示，擬購量超過標單數量時以紅色標記異常，請依追減、庫存與已購情形填入擬購量。空白代表尚未核定，填 0 代表不採購。</small>
 <div class="cards" id="cards"></div>
 <section><div class="row"><select id="system" aria-label="系統"></select><input id="q" placeholder="搜尋品名"><select id="state"><option value="">全部狀態</option><option>數量異常</option><option>待核量</option><option>已填擬購量</option></select><button id="clear">全部項目</button></div><p id="hint"></p><div id="bars"></div><h3>標單數量 · 按單位</h3><div id="totals"></div><h3>已填擬購量 · 按單位</h3><div id="plan"></div></section>
-<section><div class="row"><h2>品項明細</h2><small>點選擬購量可編輯。已簽核備份僅供查閱，無法匯回。</small></div><div class="scroll" id="grid"><table><thead><tr><th>項次</th><th>系統／品名</th><th>標單數量</th><th>單位</th><th>擬購量</th><th>檢核結果</th><th>採購單位確認</th><th>主管確認</th><th>會計銷帳</th></tr></thead><tbody id="body"></tbody></table></div></section><dialog id="dlg"><form id="approve"><h2 id="task"></h2><p id="info"></p><div id="fields"></div><p role="alert" id="err"></p><div class="row"><button type="button" id="cancel">取消</button><button class="primary push" id="ok">儲存</button></div></form></dialog></main>
+<section><div class="row"><h2>品項明細</h2><small>未簽核的擬購量免密碼，輸入後按 Enter 或離開欄位儲存。已簽核備份僅供查閱，無法匯回。</small></div><div class="scroll" id="grid"><table><thead><tr><th>項次</th><th>系統／品名</th><th>標單數量</th><th>單位</th><th>擬購量</th><th>檢核結果</th><th>採購單位確認</th><th>主管確認</th><th>會計銷帳</th></tr></thead><tbody id="body"></tbody></table></div></section><dialog id="dlg"><form id="approve"><h2 id="task"></h2><p id="info"></p><div id="fields"></div><p role="alert" id="err"></p><div class="row"><button type="button" id="cancel">取消</button><button class="primary push" id="ok">儲存</button></div></form></dialog></main>
 <script>
 const $=i=>document.getElementById(i),key='hotel-purchase-v1',types=['設備材料','施工服務','整包工程'],seed={name:"飯店區採購統計",rows:[]}
 let db=seed
@@ -59,7 +59,7 @@ function setup(){
 function request(i,stage){
  let r=db.rows[i],n=logFor(i).length,editing=stage<0,role=editing?0:stage
  if(!auth)return setup()
- if(n!==(editing?0:stage)||(!editing&&!(r[7]>0)))return
+ if(editing||n!==stage||(!editing&&!(r[7]>0)))return
  let note=r[0]+' ｜ '+r[2]+' ｜ 標單 '+r[4]+' '+r[3]
  if(!editing)note+=' ｜ 擬購 '+r[7]+' '+r[3]+' ｜ '+statusOf(r)+(stage===2?'。銷帳後鎖定此筆。':'')
  box(editing?'編輯擬購量':actions[stage],note,(editing?'<label>擬購量<input type="number" id="amount" min="0" step="0.001" value="'+(r[7]??'')+'"></label><b id="live"></b>':'<label>經辦人姓名（自行填寫）<input id="operator" required maxlength="40"></label>')+pass('pw',roles[role]+'密碼'),editing?'儲存數量':actions[stage],async()=>{
@@ -81,12 +81,20 @@ $('approve').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('o
 try{current();await pending();$('dlg').close();render()}catch(err){$('err').textContent=err.message}finally{busy=false;$('ok').disabled=$('cancel').disabled=false}}
 function draw(a){
  $('access').hidden=!!auth
- $('accessNote').textContent=(auth?'已設定部門密碼':'請先設定三組密碼')+'　｜　採購單位確認 → 主管確認 → 會計銷帳。採購確認後鎖定數量。姓名為自填，資料與權限僅限此瀏覽器。'
+ $('accessNote').textContent=(auth?'已設定部門密碼':'擬購量開放填寫，簽核前請先設定密碼')+'　｜　採購單位確認 → 主管確認 → 會計銷帳。採購確認後鎖定數量。姓名為自填，資料與權限僅限此瀏覽器。'
  $('load').disabled=!!Object.keys(db.signs||{}).length
  $('load').title=$('load').disabled?'已有簽核，停止覆蓋匯入':'匯入未簽核帳本'
  $('body').replaceChildren(...a.map(r=>{let i=db.rows.indexOf(r),tr=document.createElement('tr'),logs=logFor(i)
  tr.classList.toggle('over',over(r));tr.insertCell().textContent=r[1]||'—';tr.insertCell().append(el('small',r[0]),el('div',r[2]));tr.insertCell().textContent=r[4];tr.insertCell().textContent=r[3]
- let b=el('button',r[7]??'待核量');b.disabled=!auth||!!logs.length;b.onclick=()=>request(i,-1);b.title='由採購單位編輯';tr.insertCell().append(b);tr.insertCell().textContent=statusOf(r)
+ let input=el('input','');input.type='number';input.min=0;input.step='0.001';input.placeholder='待核量';input.value=r[7]??'';input.disabled=!!logs.length;input.setAttribute('aria-label',r[2]+'擬購量');tr.insertCell().append(input);let result=tr.insertCell();result.textContent=statusOf(r)
+ input.oninput=()=>{let v=input.value===''?null:+input.value;tr.classList.toggle('over',over(r,v));result.textContent=input.checkValidity()?statusOf(r,v):'請輸入有效數量'}
+ input.onkeydown=e=>{if(e.key==='Enter')input.blur()}
+ input.onchange=()=>{try{
+ if(!input.checkValidity())throw Error('請輸入非負數，最多三位小數。')
+ let v=input.value===''?null:+input.value
+ if(logFor(i).length||db.rows[i]!==r)throw Error('此筆資料已更新，請重新整理。')
+ let d=structuredClone(db);d.rows[i][7]=v;write(d)
+ }catch(err){alert(err.message)}render()}
  actions.forEach((title,j)=>{let c=tr.insertCell(),l=logs[j];if(l)c.append(el('b','✓ '+l.name),el('div',fmtTime(l.time)))
  else{let btn=el('button',j>logs.length?'未到此關':j===2?'銷帳':'確認');btn.disabled=!auth||j!==logs.length||!(r[7]>0);btn.onclick=()=>request(i,j);btn.setAttribute('aria-label',r[2]+title);c.append(btn)}});return tr}))
 }
