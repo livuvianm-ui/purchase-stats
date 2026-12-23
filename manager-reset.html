@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://phsgpzyccirftapikzsb.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>主管密碼重設｜飯店採購</title>
+<style>body{background:#eff4ee;color:#153c34;font:16px/1.6 system-ui;margin:0}main{max-width:410px;margin:6vh auto;background:white;border-radius:20px;padding:32px;box-shadow:0 12px 40px #123f3812}label{display:block;margin:16px 0}input,button{width:100%;font:inherit;box-sizing:border-box;border-radius:9px;padding:10px;border:1px solid #acc2bb;margin-top:4px}button{background:#135748;color:white;cursor:pointer}small{color:#43675d}h1{font-size:26px;margin:10px 0}a{color:#155848}#status{color:#a0331d}</style>
+<main><small>飯店區 ／ 採購統計與簽核</small><h1>重設主管密碼</h1><form id="form"><p>只更新主管登入及簽核密碼，其他角色與採購紀錄維持不變。</p>
+<label>一次性驗證碼<input type="password" autocomplete="off" id="ticket" required></label>
+<label>新主管密碼<input type="password" autocomplete="new-password" id="one" minlength="10" required></label><small>至少 10 個字元，最多 72 位元組。請勿與其他角色共用密碼。</small>
+<label>再次輸入新主管密碼<input type="password" autocomplete="new-password" id="two" required></label><button id="go">確認重設主管密碼</button></form><p id="status" role="alert"></p><a href="./hotel.html">返回採購網站登入</a></main>
+<script>
+const $=s=>document.getElementById(s)
+$('form').onsubmit=async e=>{e.preventDefault();let pw=$('one').value,code=$('ticket').value.trim(),msg=$('status')
+if(pw!==$('two').value||pw.trim().length<10||new TextEncoder().encode(pw).length>72){msg.textContent='請確認密碼長度並輸入兩次相同的新密碼。';return}
+$('go').disabled=true;msg.textContent='處理中…'
+try{let res=await fetch('https://phsgpzyccirftapikzsb.supabase.co/rest/v1/rpc/manager_change',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_ze_yrCqsgQLj_RcVjL0_3w_RwkBdIAA'},referrerPolicy:'no-referrer',cache:'no-store',body:JSON.stringify({code,pw})})
+if(!res.ok)throw Error()
+let r=await res.json()
+if(r==='ok'){$('form').reset();$('form').hidden=true;msg.style.color='#135748';msg.textContent='主管密碼已更新。請返回採購網站，選擇主管並以新密碼登入。'}
+else msg.textContent=r==='reuse'?'請選用與現有密碼不同的新密碼。':'驗證碼已過期、無效或已使用。'
+}catch{msg.textContent='無法確認結果，請先嘗試以新密碼登入。'}finally{$('go').disabled=false}}
+</script></html>
