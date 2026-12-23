@@ -1,17 +1,16 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://phsgpzyccirftapikzsb.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"><title>飯店區採購統計</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#183932;font:15px system-ui,sans-serif}main,header>div{max-width:1190px;margin:auto;padding:24px}header{background:#123f38;color:white}header>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header b{font-size:19px}header svg{width:36px}small{color:#57726a}header small{color:#c6e1d8}h1{margin:0 0 6px;font-size:29px}h2{font-size:18px;margin:0 auto 0 0}button,input,select{font:inherit;border-radius:9px;padding:10px 12px;border:1px solid #d3ded6;background:white;color:#183932;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#e4eee5}button.primary{background:#d7ef85;border-color:#cbe774}button.primary:hover{background:#bce15a}.push{margin-left:auto}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.cards div,section,dialog{border:1px solid #dfe6dd;border-radius:16px;background:white;padding:20px}.cards div:first-child{background:#16584c;color:white}.cards b{display:block;font-size:26px;margin-top:12px;overflow-wrap:anywhere}.cards div:last-child b{font-size:20px}section{margin-bottom:17px}.scroll{overflow:auto;margin-top:16px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{padding:13px 10px;border-bottom:1px solid #e6ece5}th{color:#557268;background:#f4f7f2;font-size:13px}td button{padding:5px 10px;font-size:13px}.empty{text-align:center;color:#657971;padding:35px 4px;white-space:normal}dialog{color:inherit;width:min(560px,95vw)}dialog::backdrop{background:#0c272569}label{display:grid;gap:6px;font-weight:600;min-width:0}form>div.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}input{min-width:0}.row input{flex:1;min-width:135px}.danger,#error{color:#ad402c}footer{margin:18px 0 36px}#grouped td:last-child, #grouped th:last-child{text-align:right}#grouped td:last-child{color:#16735b;font-weight:bold}@media(max-width:720px){.cards{grid-template-columns:1fr 1fr;gap:8px}main,header>div,section,.cards div{padding:14px}h1{font-size:23px}header small{display:none}form>div.grid{grid-template-columns:1fr}button{padding:9px}header b{font-size:16px}}@media print{button,input,select,footer,dialog{display:none!important}.scroll{overflow:visible}td,th{white-space:normal;font-size:11px;padding:5px}body{background:white}}
-#body tr.over td{background:#fff0f0;color:#ae1717;border-color:#f5b9b9}#body tr.over small{color:#ac1919}#body tr.over input{color:#ac1010;border:2px solid #ce2222;font-weight:bold}#body tr.over td:nth-child(6){font-weight:700}.cards .alarm{color:#b41515;background:#ffecec;border-color:#ee9999}button:disabled{cursor:default;opacity:.62;background:#eef1ef}#fields{display:grid;gap:9px}#err{color:#bd2025}#grid td div{white-space:normal}#grid td:nth-child(n+7){min-width:112px;font-size:13px}#grid td:nth-child(n+7) b{color:#087155}#accessNote{line-height:2}dialog{max-height:90vh;overflow:auto}</style>
+#body tr.over td{background:#fff0f0;color:#ae1717;border-color:#f5b9b9}#body tr.over small{color:#ac1919}#body tr.over input{color:#ac1010;border:2px solid #ce2222;font-weight:bold}#body tr.over td:nth-child(6){font-weight:700}.cards .alarm{color:#b41515;background:#ffecec;border-color:#ee9999}button:disabled{cursor:default;opacity:.62;background:#eef1ef}#fields{display:grid;gap:9px}#err{color:#bd2025}#grid td div{white-space:normal}#grid td:nth-child(n+7){min-width:112px;font-size:13px}#grid td:nth-child(n+7) b{color:#087155}#accessNote{line-height:2}dialog{max-height:90vh;overflow:auto}tr.combined td{background:#d9eee7;font-weight:bold}#body .split{display:block;font-size:12px;max-width:220px;white-space:normal}#body tr.over .split{color:#ac1717}#identity{width:100%}#gate [hidden]{display:none!important}#body td:nth-child(5){min-width:115px}</style>
 <style>main,header>div{max-width:1350px}td:nth-child(2){white-space:normal;min-width:220px;max-width:420px}td input{width:135px;padding:8px}td input[type=number]{width:94px}td select{padding:8px}th{position:sticky;top:0}#totals{line-height:2.3}#totals span{display:inline-block;background:#edf5ef;padding:2px 12px;border-radius:8px;margin:3px}#bars button{display:flex;width:100%;align-items:center;text-align:left;gap:12px;border:0;border-radius:0;border-bottom:1px solid #eef2ee}#bars i{background:#269781;height:8px;border-radius:6px;display:block}#bars b{flex:1}#bars em{width:30%}#bars{max-height:230px;overflow:auto}#grid{max-height:64vh}#msg{color:#9b4a15}@media print{#grid{max-height:none}td input,td select{display:block;border:none}#bars{display:none}td:nth-child(2){min-width:120px}td input{width:95px}}</style>
 <style>[hidden]{display:none!important}#gate{margin:6vh auto;width:min(92vw,500px);box-shadow:0 18px 50px #0e443810;padding:30px}#gate label{margin:14px 0}#gate button{width:100%;margin:6px 0}#notice{color:#ad3027;position:sticky;bottom:0;background:white}#gate h1{margin:16px 0}#gate small{line-height:1.8}#gate input{width:100%}</style>
 <section id="gate"><small>飯店區　／　雲端共用帳本</small><h1>採購統計與簽核</h1>
-<form id="signin"><label>公司共用密碼<input type="password" id="company" autocomplete="current-password" required></label><button class="primary">登入帳本</button><small>登入後可查看資料及填寫未簽核的擬購量。各關簽核另需部門密碼。重新整理後需再次登入。</small></form>
-<form id="first" hidden><h2>首次啟用公司帳本</h2><p>將本機 282 項資料匯入公司 Supabase。請分別保存四組不同密碼，每組至少 10 字，不超過 72 位元組。</p><label>一次性啟用碼<input id="code" type="password" autocomplete="off" required></label><div id="firstFields"></div><button class="primary">啟用並匯入 282 項</button></form><button id="start" hidden>管理者首次啟用</button><p role="alert" id="notice"></p></section>
-<div id="workspace" hidden><header><div><b>飯店區　／　採購統計</b><small id="sync"></small><button id="refresh" class="push">同步</button><button id="backup">備份</button><button id="logout">登出</button></div></header><main><div class="row"><h1 id="title">飯店採購需求表</h1><button class="push" onclick="print()">列印</button><button class="primary" id="out">匯出篩選明細</button></div>
+<form id="signin"><label>登入身分<select id="identity"><option value="engineer">工程師</option><option value="purchase">採購人員</option><option value="manager">主管</option><option value="accounts">會計</option><option value="view">僅供檢視（公司共用）</option></select></label><label id="eno">個人工號<input id="eid" required maxlength="24" autocomplete="username"></label><label><span id="pwlabel">工程師個人密碼</span><input type="password" id="company" autocomplete="current-password" required></label><button class="primary">登入帳本</button><small>工程師請向主管申請工號，僅能編輯自己的選購量。採購、主管及會計使用各部門密碼。公司共用密碼只能查看。</small></form><p role="alert" id="notice"></p></section>
+<div id="workspace" hidden><header><div><b>飯店區　／　採購統計</b><button id="invite" hidden>新增工程師</button><small id="sync"></small><button id="refresh" class="push">同步</button><button id="backup">備份</button><button id="logout">登出</button></div></header><main><div class="row"><h1 id="title">飯店採購需求表</h1><button class="push" onclick="print()">列印</button><button class="primary" id="out">匯出篩選明細</button></div>
 <section> <span id="accessNote"></span></section><p id="msg"></p><small>標單數量依原合約列示，擬購量超過標單數量時以紅色標記異常，請依追減、庫存與已購情形填入擬購量。空白代表尚未核定，填 0 代表不採購。</small>
 <div class="cards" id="cards"></div>
 <section><div class="row"><select id="system" aria-label="系統"></select><input id="q" placeholder="搜尋品名"><select id="state"><option value="">全部狀態</option><option>數量異常</option><option>待核量</option><option>已填擬購量</option></select><button id="clear">全部項目</button></div><p id="hint"></p><div id="bars"></div><h3>標單數量 · 按單位</h3><div id="totals"></div><h3>已填擬購量 · 按單位</h3><div id="plan"></div></section>
-<section><div class="row"><h2>品項明細</h2><small>未簽核的擬購量免密碼，輸入後按 Enter 或離開欄位儲存。已簽核備份僅供查閱，無法匯回。</small></div><div class="scroll" id="grid"><table><thead><tr><th>項次</th><th>系統／品名</th><th>標單數量</th><th>單位</th><th>擬購量</th><th>檢核結果</th><th>採購單位確認</th><th>主管確認</th><th>會計銷帳</th></tr></thead><tbody id="body"></tbody></table></div></section><dialog id="dlg"><form id="approve"><h2 id="task"></h2><p id="info"></p><div id="fields"></div><p role="alert" id="err"></p><div class="row"><button type="button" id="cancel">取消</button><button class="primary push" id="ok">儲存</button></div></form></dialog></main></div>
+<section><div class="row"><h2 id="merged">品項合計</h2><select id="mode" aria-label="顯示方式"><option>合併同品項</option><option>只看重複品項</option><option>原始明細</option></select><button id="sumcsv">匯出合計</button><small>相同品名及單位合併。展開後按系統填寫個人數量，離開欄位即儲存。紅色表示有原始項次超量。</small></div><div class="scroll" id="grid"><table><thead><tr><th>項次</th><th>系統／品名</th><th>標單數量</th><th>單位</th><th>選購量／填寫明細</th><th>檢核結果</th><th>採購單位確認</th><th>主管確認</th><th>會計銷帳</th></tr></thead><tbody id="body"></tbody></table></div></section><dialog id="dlg"><form id="approve"><h2 id="task"></h2><p id="info"></p><div id="fields"></div><p role="alert" id="err"></p><div class="row"><button type="button" id="cancel">取消</button><button class="primary push" id="ok">儲存</button></div></form></dialog></main></div>
 <script>
 const $=i=>document.getElementById(i),key='hotel-purchase-v1',types=['設備材料','施工服務','整包工程'],seed={name:"飯店區採購統計",rows:[]}
 let db=seed
@@ -23,7 +22,7 @@ function filtered(){let s=$('state').selectedIndex;return db.rows.filter(r=>(!$(
 function el(tag,v){let e=document.createElement(tag);e.textContent=v;return e}
 function showSum(id,a,plan){let m=new Map();for(let r of a){let k=r[3];m.set(k,(m.get(k)||0)+r[plan?7:4])}$(id).replaceChildren(...[...m].map(([k,v])=>el('span',k+'　'+v.toLocaleString('zh-TW'))));if(!m.size)$(id).textContent=plan?'尚無已填擬購量':'無符合項目'}
 function render(){let a=filtered(),m=new Map();for(let r of a)m.set(r[0],(m.get(r[0])||0)+1)
-$('cards').replaceChildren(...[a.length,m.size,a.filter(over).length,a.filter(r=>r[7]===null).length].map((v,i)=>{let d=el('div',['篩選項次','系統數','數量異常','數量待核'][i]);if(i===2&&v)d.className='alarm';d.append(el('b',v));return d}))
+$('cards').replaceChildren(...[a.length,m.size,a.filter(r=>over(r)).length,a.filter(r=>r[7]===null).length].map((v,i)=>{let d=el('div',['篩選項次','系統數','數量異常','數量待核'][i]);if(i===2&&v)d.className='alarm';d.append(el('b',v));return d}))
 $('hint').textContent='系統項次分布　·　點選長條篩選，再點一次取消　｜　全表 '+db.rows.length+' 項'
 $('bars').replaceChildren(...[...m].sort((a,b)=>b[1]-a[1]).map(([k,v])=>{let b=el('button',''),e=el('em',''),i=el('i','');i.style.width=v/Math.max(...m.values())*100+'%';e.append(i);b.append(el('b',k),e,el('span',v+' 項'));b.onclick=()=>{$('system').value=$('system').value?'':k;render()};return b}))
 showSum('totals',a,false);showSum('plan',a.filter(r=>r[7]!=null),true)
@@ -33,6 +32,7 @@ for(let id of ['system','state','q'])$(id).oninput=render
 $('clear').onclick=()=>{for(let id of ['system','state','q'])$(id).value='';render()}
 function dl(name,str){let a=el('a','');a.href=URL.createObjectURL(new Blob([str]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('out').onclick=()=>dl('飯店採購明細.csv','\ufeff'+[['系統','項次','品名','單位','標單數量','擬購量','檢核結果',...actions],...filtered().map(r=>[...r.slice(0,5),r[7],statusOf(r),...actions.map((_,j)=>{let l=logFor(db.rows.indexOf(r))[j];return l?l.name+" "+fmtTime(l.time):"未完成"})])].map(r=>r.map(v=>'"'+(/^\s*[=+@-]/.test(v)?"'":'')+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'))
+$('sumcsv').onclick=()=>dl('採購品項合計.csv','\ufeff'+[['品名','單位','標單量','選購合計','筆數','待核筆數','異常筆數'],...groups(filtered()).map(g=>[g.name,g.unit,g.t,g.v,g.rows.length,g.missing,g.over])].map(r=>r.map(v=>'"'+(/^\s*[=+@-]/.test(v)?"'":'')+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'))
 const roles=['採購單位','主管','會計'],actions=['採購單位確認','主管確認','會計銷帳'],ak=key+'-auth',fmtTime=t=>new Date(t).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'})
 let pending=null,busy=false,saving=false,ver=0,auth='',refreshing=false
 const endpoint='https://phsgpzyccirftapikzsb.supabase.co/rest/v1/rpc/hotel_api'
@@ -41,7 +41,7 @@ async function api(op,extra={}){
  if(!res.ok)throw Error('雲端連線失敗，請稍後重試。')
  let r=await res.json()
  if(r.err==='expired'){location.reload();throw Error('請重新登入')}
- if(r.err)throw Error(({code:'啟用碼錯誤或已使用，若已啟用請直接登入。',offline:'公司帳本尚未啟用，請聯絡管理者。',limit:'嘗試過多，請一分鐘後重試。',pw:'密碼錯誤。',stale:'同事已更新帳本，請重新整理資料後再操作。',locked:'請確認數量及簽核順序。',keys:'密碼需各不相同，至少 10 字且不超過 72 位元組。'})[r.err]||'請確認輸入內容。')
+ if(r.err)throw Error(({denied:'此身分無操作權限。',badid:'請確認工號與密碼格式。',exists:'此工號已使用。',code:'啟用碼錯誤或已使用，若已啟用請直接登入。',offline:'公司帳本尚未啟用，請聯絡管理者。',limit:'嘗試過多，請一分鐘後重試。',pw:'密碼錯誤。',stale:'同事已更新帳本，請重新整理資料後再操作。',locked:'請確認數量及簽核順序。',keys:'密碼需各不相同，至少 10 字且不超過 72 位元組。'})[r.err]||'請確認輸入內容。')
  return r
 }
 function accept(r){if(r.doc&&r.ver>ver){if(!check(r.doc))throw Error('帳本格式異常');db=r.doc;ver=r.ver;return true}return false}
@@ -56,29 +56,25 @@ $('refresh').onclick=sync
 $('logout').onclick=async()=>{if(saving||busy)return;try{await api('logout')}finally{location.reload()}}
 setInterval(()=>{if(!document.hidden)sync()},15000)
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-let old=null
-try{let d=JSON.parse(localStorage.getItem(key));if(check(d)&&d.rows.length===282&&!Object.keys(d.signs||{}).length)old=d}catch{}
-if(old){
- $('start').hidden=false
- $('start').onclick=()=>{$('first').hidden=!$('first').hidden;$('signin').hidden=!$('first').hidden;$('start').textContent=$('first').hidden?'管理者首次啟用':'返回公司登入'}
- $('firstFields').innerHTML=['公司共用',...roles].map((x,i)=>pass('set'+i,x+'密碼')+pass('again'+i,'再次輸入'+x+'密碼')).join('')
-}
-async function enter(e){
+let who='',emp=''
+const labels={engineer:'工程師',manager:'主管',purchase:'採購',accounts:'會計',view:'僅供檢視'}
+$('identity').onchange=()=>{let id=$('identity').value;$('eno').hidden=id!=='engineer';$('eid').required=id==='engineer';$('company').value='';$('pwlabel').textContent=id==='view'?'公司共用密碼':labels[id]+'密碼'}
+$('signin').onsubmit=async e=>{
  e.preventDefault();if(busy)return;busy=true;let btn=e.currentTarget.querySelector('button');btn.disabled=true;$('notice').textContent='連線中…'
- try{
- let r
- if(e.currentTarget.id==='first'){
- let keys=roles.concat('company').map((_,i)=>$('set'+i).value)
- if(new Set(keys).size!==4||keys.some((x,i)=>x.trim().length<10||x!==$('again'+i).value||new TextEncoder().encode(x).length>72))throw Error('四組密碼須不同、各輸入兩次相同內容，至少 10 字且不超過 72 位元組。')
- r=await api('setup',{code:$('code').value.trim(),keys,doc:{name:old.name,rows:old.rows}})
- }else r=await api('login',{pw:$('company').value})
- auth=r.token;$('signin').reset();$('first').reset()
+ try{let r=await api('login',{role:$('identity').value,emp:$('eid').value.trim(),pw:$('company').value})
+ if(!r.role)throw Error('請稍後再試')
+ who=r.role;emp=r.emp;auth=r.token;$('company').value=''
  if(!accept(await api('read')))throw Error('請重新登入')
- init();$('gate').remove();$('workspace').hidden=false;$('sync').textContent='已同步';old=null
+ init();$('invite').hidden=who!=='manager';$('gate').remove();$('workspace').hidden=false;$('sync').textContent='已同步'
  }catch(err){$('notice').textContent=err.message;auth=''}finally{btn.disabled=false;busy=false}
 }
-$('signin').onsubmit=$('first').onsubmit=enter
-
+$('invite').onclick=()=>{if(who!=='manager')return
+ box('新增工程師','每人使用獨立工號，英數、底線或連字號 2–24 字。請由本人輸入獨立密碼，至少 10 字，最多 72 位元組。','<label>個人工號<input id="newid" required maxlength="24"></label>'+pass('newpw','個人密碼')+pass('repeat','再次輸入密碼'),'建立帳號',async()=>{
+ let id=$('newid').value.trim(),pw=$('newpw').value
+ if(pw!==$('repeat').value||pw.trim().length<10)throw Error('請確認兩次密碼相同且至少 10 字')
+ await api('enroll',{emp:id,pw});alert('工號 '+id+' 已建立，請使用工程師身分登入。')
+ })
+}
 function logFor(i){return db.signs?.[i]||[]}
 function box(title,info,html,submit,fn){
  if(busy)return
@@ -86,7 +82,7 @@ function box(title,info,html,submit,fn){
 }
 function pass(id,label){return '<label>'+label+'<input type="password" autocomplete="new-password" required minlength="8" maxlength="128" id="'+id+'"></label>'}
 function request(i,stage){
- if(!auth||busy||saving||logFor(i).length!==stage)return
+ if(who!==['purchase','manager','accounts'][stage]||!auth||busy||saving||logFor(i).length!==stage)return
  let r=db.rows[i]
  if(!(r[7]>0))return
  let note=r[0]+' ｜ '+r[2]+' ｜ 標單 '+r[4]+' ｜ 擬購 '+r[7]+' '+r[3]+' ｜ '+statusOf(r)+(stage===2?'。銷帳後鎖定此筆。':'')
@@ -101,21 +97,43 @@ $('dlg').oncancel=e=>{if(busy)e.preventDefault()}
 $('dlg').onclose=()=>{$('fields').replaceChildren();pending=null}
 $('approve').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('ok').disabled=$('cancel').disabled=true
 try{await pending();$('dlg').close();render()}catch(err){$('err').textContent=err.message}finally{busy=false;$('ok').disabled=$('cancel').disabled=false}}
+const expanded=new Set()
+function groups(a){let m=new Map()
+ for(let r of a){let k=JSON.stringify([r[2].trim().replace(/\s+/g,' ').toLowerCase(),r[3].trim()])
+ if(!m.has(k))m.set(k,{k,name:r[2],unit:r[3],rows:[],t:0,v:null,missing:0,over:0,done:[0,0,0]})
+ let g=m.get(k);g.rows.push(r);g.t+=r[4];if(r[7]===null)g.missing++;else g.v=Math.round(((g.v||0)+r[7])*1000)/1000
+ if(over(r))g.over++;let logs=logFor(db.rows.indexOf(r));g.done.forEach((x,i)=>{if(logs[i])g.done[i]++})}
+ return [...m.values()].filter(g=>$('mode').selectedIndex!==1||g.rows.length>1)}
+$('mode').onchange=render
+function combined(g){
+ let tr=el('tr','');tr.className='combined'+(g.over?' over':'')
+ let b=el('button',(expanded.has(g.k)?'收合':'展開')+' '+g.rows.length+' 筆')
+ b.onclick=()=>{expanded.has(g.k)?expanded.delete(g.k):expanded.add(g.k);draw(filtered())}
+ tr.insertCell().append(b)
+ for(let v of [g.name,g.t.toLocaleString(),g.unit,g.v===null?'待核量':g.v.toLocaleString()+(g.missing?'（部分）':''),g.over?'異常 · '+g.over+' 筆超量':g.missing?g.missing+' 筆待核':'正常',...g.done.map(v=>v+' / '+g.rows.length)])tr.insertCell().textContent=v
+ return tr}
 function draw(a){
- $('accessNote').textContent='採購單位確認 → 主管確認 → 會計銷帳。姓名為自填，採購確認後即鎖定數量。每 15 秒同步，編輯中暫停。'
- $('body').replaceChildren(...a.map(r=>{let i=db.rows.indexOf(r),tr=document.createElement('tr'),logs=logFor(i)
+ $('accessNote').textContent=labels[who]+' '+(emp||'')+' ｜ 僅工程師本人可修改自己的數量。採購確認後鎖定，依序由主管、會計簽核。每 15 秒同步。'
+ let gs=groups(a),raw=$('mode').selectedIndex===2
+ $('merged').textContent=raw?'原始明細 · '+a.length+' 筆':'品項合計 · '+gs.length+' 項'
+ let item=r=>{let i=db.rows.indexOf(r),tr=document.createElement('tr'),logs=logFor(i)
  tr.classList.toggle('over',over(r));tr.insertCell().textContent=r[1]||'—';tr.insertCell().append(el('small',r[0]),el('div',r[2]));tr.insertCell().textContent=r[4];tr.insertCell().textContent=r[3]
- let input=el('input','');input.type='number';input.min=0;input.step='0.001';input.placeholder='待核量';input.value=r[7]??'';input.disabled=!!logs.length;input.setAttribute('aria-label',r[2]+'擬購量');tr.insertCell().append(input);let result=tr.insertCell();result.textContent=statusOf(r)
- input.oninput=()=>{let v=input.value===''?null:+input.value;tr.classList.toggle('over',over(r,v));result.textContent=input.checkValidity()?statusOf(r,v):'請輸入有效數量'}
+ let parts=db.parts?.[i]||(r[7]===null?{}:{_BASE:r[7]}),mine=parts[emp]??null,cell=tr.insertCell(),info=el('small',Object.entries(parts).map(([k,v])=>(k==='_BASE'?'既有':k)+' '+v).join('、'))
+ info.className='split';let amount=el('b',r[7]??'待核量');cell.append(amount,info)
+ let input=el('input','');input.type='number';input.min=0;input.max=999999999;input.step='0.001';input.placeholder='我的數量';input.value=mine??'';input.setAttribute('aria-label',r[2]+'我的選購量')
+ if(who==='engineer'&&!logs.length)cell.append(input)
+ let result=tr.insertCell();result.textContent=statusOf(r)
+ input.oninput=()=>{let v=input.value===''&&Object.keys(parts).every(k=>k===emp)?null:Math.round(((r[7]||0)-(mine||0)+Number(input.value))*1000)/1000;amount.textContent=v??'待核量';tr.classList.toggle('over',over(r,v));result.textContent=input.checkValidity()?statusOf(r,v):'請輸入有效數量'}
  input.onkeydown=e=>{if(e.key==='Enter')input.blur()}
- input.onchange=async()=>{if(saving||busy){input.value=r[7]??"";return} saving=true;$('body').inert=true;try{
+ input.onchange=async()=>{if(saving||busy){input.value=mine??"";return} saving=true;$('body').inert=true;try{
  if(!input.checkValidity())throw Error('請輸入非負數，最多三位小數。')
  let v=input.value===''?null:+input.value
  if(logFor(i).length||db.rows[i]!==r)throw Error('此筆資料已更新，請重新整理。')
  $('sync').textContent='儲存中…';accept(await api('edit',{i,v}));$('sync').textContent='已儲存'
  }catch(err){alert(err.message);$("sync").textContent="請重新同步"}finally{saving=false;$("body").inert=false;render();sync()}}
  actions.forEach((title,j)=>{let c=tr.insertCell(),l=logs[j];if(l)c.append(el('b','✓ '+l.name),el('div',fmtTime(l.time)))
- else{let btn=el('button',j>logs.length?'未到此關':j===2?'銷帳':'確認');btn.disabled=!auth||j!==logs.length||!(r[7]>0);btn.onclick=()=>request(i,j);btn.setAttribute('aria-label',r[2]+title);c.append(btn)}});return tr}))
+ else{let btn=el('button',j>logs.length?'未到此關':j===2?'銷帳':'確認');btn.disabled=who!==['purchase','manager','accounts'][j]||j!==logs.length||!(r[7]>0);btn.onclick=()=>request(i,j);btn.setAttribute('aria-label',r[2]+title);c.append(btn)}});return tr}
+ $('body').replaceChildren(...(raw?a.map(item):gs.flatMap(g=>g.rows.length===1?[item(g.rows[0])]:[combined(g),...(expanded.has(g.k)?g.rows.map(item):[])])))
 }
 $('backup').onclick=()=>dl('飯店採購備份.json',JSON.stringify(db))
 </script></html>
